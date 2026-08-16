@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TKW Logic Engine - Conversational Survey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TKW Logic Engine</h1>
+            <p>Conversational Survey R&D Pilot</p>
+            <div class="controls">
+                <button id="voice-toggle" title="Enable Voicebot Mode">🔊 Voice Off</button>
+            </div>
+        </header>
+
+        <main id="chat-container">
+            <div id="messages">
+                <!-- Messages will appear here -->
+            </div>
+        </main>
+
+        <footer id="input-area">
+            <div class="input-container">
+                <div id="dynamic-input">
+                    <!-- Input controls change based on question type -->
+                    <input type="text" id="user-input" placeholder="Type your answer here...">
+                </div>
+                <button id="send-btn">Send</button>
+            </div>
+        </footer >
+    </div>
+
+    <script src="SurveyEngine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

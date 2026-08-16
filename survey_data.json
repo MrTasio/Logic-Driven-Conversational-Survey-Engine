@@ -1,0 +1,73 @@
+{
+  "title": "TKW Research Pilot - Consumer Tech Survey",
+  "questions": [
+    {
+      "id": "intro_name",
+      "type": "text",
+      "text": "Hello! I'm the TKW Research Voicebot. To get started, what is your name?",
+      "validation": { "required": true },
+      "next": "q_age"
+    },
+    {
+      "id": "q_age",
+      "type": "number",
+      "text": "Thanks, {{intro_name}}! How old are you?",
+      "validation": { "min": 18, "max": 99, "required": true },
+      "next": {
+        "condition": "value >= 18",
+        "true": "q_tech_brand",
+        "false": "disqualify"
+      }
+    },
+    {
+      "id": "q_tech_brand",
+      "type": "select",
+      "text": "Which of these smartphone brands do you use most often?",
+      "options": ["Apple", "Samsung", "Google", "Other"],
+      "next": {
+        "Apple": "q_apple_satisfaction",
+        "Samsung": "q_samsung_satisfaction",
+        "default": "q_general_usage"
+      }
+    },
+    {
+      "id": "q_apple_satisfaction",
+      "type": "range",
+      "text": "On a scale of 1-10, how satisfied are you with your iPhone?",
+      "validation": { "min": 1, "max": 10 },
+      "next": "q_future_intent"
+    },
+    {
+      "id": "q_samsung_satisfaction",
+      "type": "range",
+      "text": "On a scale of 1-10, how satisfied are you with your Galaxy device?",
+      "validation": { "min": 1, "max": 10 },
+      "next": "q_future_intent"
+    },
+    {
+      "id": "q_general_usage",
+      "type": "text",
+      "text": "You mentioned you use a different brand. What is the main reason you chose it?",
+      "next": "q_future_intent"
+    },
+    {
+      "id": "q_future_intent",
+      "type": "select",
+      "text": "Based on your experience, {{intro_name}}, would you recommend your current brand to a friend?",
+      "options": ["Definitely", "Probably", "Not sure", "Unlikely"],
+      "next": "end_success"
+    },
+    {
+      "id": "disqualify",
+      "type": "info",
+      "text": "I'm sorry, {{intro_name}}, but you must be at least 18 to participate in this study. Thank you!",
+      "next": null
+    },
+    {
+      "id": "end_success",
+      "type": "info",
+      "text": "Thank you for your time, {{intro_name}}! Your feedback has been recorded.",
+      "next": null
+    }
+  ]
+}
